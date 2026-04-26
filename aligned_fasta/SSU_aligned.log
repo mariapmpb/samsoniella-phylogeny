@@ -1,0 +1,221 @@
+Physical cores: 6
+Logical cores:  12
+Memory:         7.48GB
+Extensions:     AVX
+
+WARNING: Partition DATA: Sequences MN576753 Samsoniella alpina strain YFCC 5818 18S ribosomal RNA (SSU) gene, partial sequence and MN576748 Samsoniella antleroides strain YFCC 6113 18S ribosomal RNA (SSU) gene, partial sequence are identical
+WARNING: Partition DATA: Sequences MN576736 Samsoniella cristata strain YFCC 6023 18S ribosomal RNA (SSU) gene, partial sequence and MN576756 Samsoniella yunnanensis strain YFCC 1527 18S ribosomal RNA (SSU) gene, partial sequence are identical
+WARNING: Partition DATA: Sequences MN576736 Samsoniella cristata strain YFCC 6023 18S ribosomal RNA (SSU) gene, partial sequence and MN576757 Samsoniella yunnanensis strain YFCC 1824 18S ribosomal RNA (SSU) gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563166 Samsoniella sp. QD-2022a strain YFCC_8772 small subunit ribosomal RNA gene, partial sequence and ON563167 Samsoniella sp. QD-2022a strain YFCC_8773 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563166 Samsoniella sp. QD-2022a strain YFCC_8772 small subunit ribosomal RNA gene, partial sequence and ON563170 Samsoniella sp. QD-2022c strain YFCC_8769 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563166 Samsoniella sp. QD-2022a strain YFCC_8772 small subunit ribosomal RNA gene, partial sequence and ON563171 Samsoniella sp. QD-2022c strain YFCC_8770 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563166 Samsoniella sp. QD-2022a strain YFCC_8772 small subunit ribosomal RNA gene, partial sequence and ON563176 Samsoniella sp. QD-2022e strain YFCC_8767 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563166 Samsoniella sp. QD-2022a strain YFCC_8772 small subunit ribosomal RNA gene, partial sequence and ON563177 Samsoniella sp. QD-2022e strain YFCC_8768 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563168 Samsoniella sp. QD-2022b strain YFCC_8774 small subunit ribosomal RNA gene, partial sequence and ON563169 Samsoniella sp. QD-2022b strain YFCC_9051 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: Partition DATA: Sequences MN576733 Samsoniella lanmaoa strain YFCC 6148 18S ribosomal RNA (SSU) gene, partial sequence and MN576734 Samsoniella lanmaoa strain YFCC 6193 18S ribosomal RNA (SSU) gene, partial sequence are identical
+WARNING: Partition DATA: Sequences ON563173 Samsoniella sp. QD-2022d strain YFCC_9052 small subunit ribosomal RNA gene, partial sequence and ON563174 Samsoniella sp. QD-2022d strain YFCC_9053 small subunit ribosomal RNA gene, partial sequence are identical
+WARNING: MSA has not enough sites to infer reliable results
+Creating new checkpoint file: aligned_fasta/SSU_aligned.ckp
+--------------------------------------------------------------------------------
+ModelTest-NG v0.1.7
+
+Input data:
+  MSA:        aligned_fasta/SSU_aligned.fasta
+  Tree:       Maximum parsimony
+    file:           -
+  #taxa:            54
+  #sites:           1417
+  #patterns:        210
+  Max. thread mem:  5 MB
+
+Output:
+  Log:           aligned_fasta/SSU_aligned.log
+  Starting tree: aligned_fasta/SSU_aligned.tree
+  Results:       aligned_fasta/SSU_aligned.out
+
+Selection options:
+  # dna schemes:      11
+  # dna models:       88
+  include model parameters:
+    Uniform:         true
+    p-inv (+I):      true
+    gamma (+G):      true
+    both (+I+G):     true
+    free rates (+R): false
+    fixed freqs:     true
+    estimated freqs: true
+    #categories:     4
+  gamma rates mode:   mean
+  asc bias:           none
+  epsilon (opt):      0.01
+  epsilon (par):      0.05
+  keep branches:      false
+
+Additional options:
+  verbosity:        very low
+  threads:          1/6
+  RNG seed:         12345
+  subtree repeats:  enabled
+--------------------------------------------------------------------------------
+modeltest-ng was called as follows: 
+>> modeltest-ng --input aligned_fasta/SSU_aligned.fasta --output aligned_fasta/SSU_aligned --datatype nt 
+
+
+modeltest-ng: Warning: You are using one single thread out of 6 physical cores.
+modeltest-ng:          You can set the number of threads with -p argument.
+modeltest-ng: Try 'modeltest-ng --help' or 'modeltest-ng --usage' for more information
+
+Partition 1/1
+
+ ----ID---  ----MODEL---- ---Time--- -Elapsed--- -------LnL------- -Alpha- -P-inv-
+
+Computation of likelihood scores completed. It took 0h:00:04
+
+BIC       model              K            lnL          score          delta    weight
+--------------------------------------------------------------------------------
+       1  TPM1+G4            3     -2702.8721      6189.4243         0.0000    0.2526
+       2  TPM1+I             3     -2702.9816      6189.6433         0.2190    0.2264
+       3  K80+G4             2     -2706.7113      6189.8464         0.4221    0.2046
+       4  K80+I              2     -2706.8031      6190.0300         0.6057    0.1866
+       5  TPM1uf+G4          6     -2694.8806      6195.2101         5.7858    0.0140
+       6  TPM1uf+I           6     -2694.9874      6195.4238         5.9994    0.0126
+       7  HKY+G4             5     -2698.7091      6195.6109         6.1866    0.0115
+       8  HKY+I              5     -2698.8044      6195.8014         6.3771    0.0104
+       9  TPM1+I+G4          4     -2702.5565      6196.0494         6.6251    0.0092
+      10  K80+I+G4           3     -2706.3932      6196.4665         7.0422    0.0075
+--------------------------------------------------------------------------------
+Best model according to BIC
+---------------------------
+Model:              TPM1+G4
+lnL:                -2702.8721
+Frequencies:        0.2500 0.2500 0.2500 0.2500
+Subst. Rates:       1.0000 3.5259 2.3211 2.3211 3.5259 1.0000 
+Inv. sites prop:    -
+Gamma shape:        0.1372
+Score:              6189.4243
+Weight:             0.2526
+---------------------------
+Parameter importances
+---------------------------
+P.Inv:              0.4653
+Gamma:              0.5150
+Gamma-Inv:          0.0188
+Frequencies:        0.0532
+---------------------------
+Model averaged estimates
+---------------------------
+P.Inv:              0.7339
+Alpha:              0.1365
+Alpha-P.Inv:        0.9044
+P.Inv-Alpha:        0.5354
+Frequencies:        0.2666 0.2070 0.2579 0.2685 
+
+Commands:
+  > phyml  -i aligned_fasta/SSU_aligned.fasta -m 012210 -f 0.25,0.25,0.25,0.25 -v 0 -a e -c 4 -o tlr
+  > raxmlHPC-SSE3 -s aligned_fasta/SSU_aligned.fasta -m GTRGAMMA -n EXEC_NAME -p PARSIMONY_SEED
+  > raxml-ng --msa aligned_fasta/SSU_aligned.fasta --model TPM1+G4
+  > paup -s aligned_fasta/SSU_aligned.fasta
+  > iqtree -s aligned_fasta/SSU_aligned.fasta -m TPM1+G4
+
+AIC       model              K            lnL          score          delta    weight
+--------------------------------------------------------------------------------
+       1  TPM1uf+G4          6     -2694.8806      5611.7612         0.0000    0.2199
+       2  TPM1uf+I           6     -2694.9874      5611.9748         0.2136    0.1976
+       3  TPM1uf+I+G4        7     -2694.5571      5613.1142         1.3530    0.1118
+       4  TIM1+G4            7     -2694.8149      5613.6298         1.8687    0.0864
+       5  TIM1+I             7     -2694.9232      5613.8465         2.0853    0.0775
+       6  TVM+G4             8     -2694.3448      5614.6895         2.9284    0.0508
+       7  TVM+I              8     -2694.4800      5614.9600         3.1988    0.0444
+       8  TIM1+I+G4          8     -2694.4858      5614.9717         3.2105    0.0442
+       9  TVM+I+G4           9     -2694.0125      5616.0249         4.2638    0.0261
+      10  GTR+G4             9     -2694.2779      5616.5559         4.7947    0.0200
+--------------------------------------------------------------------------------
+Best model according to AIC
+---------------------------
+Model:              TPM1uf+G4
+lnL:                -2694.8806
+Frequencies:        0.2664 0.2070 0.2580 0.2685
+Subst. Rates:       1.0000 3.5358 2.3220 2.3220 3.5358 1.0000 
+Inv. sites prop:    -
+Gamma shape:        0.1409
+Score:              5611.7612
+Weight:             0.2199
+---------------------------
+Parameter importances
+---------------------------
+P.Inv:              0.3723
+Gamma:              0.4156
+Gamma-Inv:          0.2121
+Frequencies:        0.9940
+---------------------------
+Model averaged estimates
+---------------------------
+P.Inv:              0.7193
+Alpha:              0.1394
+Alpha-P.Inv:        0.9198
+P.Inv-Alpha:        0.5355
+Frequencies:        0.2666 0.2066 0.2581 0.2687 
+
+Commands:
+  > phyml  -i aligned_fasta/SSU_aligned.fasta -m 012210 -f m -v 0 -a e -c 4 -o tlr
+  > raxmlHPC-SSE3 -s aligned_fasta/SSU_aligned.fasta -m GTRGAMMAX -n EXEC_NAME -p PARSIMONY_SEED
+  > raxml-ng --msa aligned_fasta/SSU_aligned.fasta --model TPM1uf+G4
+  > paup -s aligned_fasta/SSU_aligned.fasta
+  > iqtree -s aligned_fasta/SSU_aligned.fasta -m TPM1uf+G4
+
+AICc      model              K            lnL          score          delta    weight
+--------------------------------------------------------------------------------
+       1  TPM1uf+G4          6     -2694.8806      5630.7612         0.0000    0.2219
+       2  TPM1uf+I           6     -2694.9874      5630.9748         0.2136    0.1994
+       3  TPM1uf+I+G4        7     -2694.5571      5632.1142         1.3530    0.1128
+       4  TIM1+G4            7     -2694.8149      5632.6298         1.8687    0.0872
+       5  TIM1+I             7     -2694.9232      5632.8465         2.0853    0.0782
+       6  TVM+G4             8     -2694.3448      5633.6895         2.9284    0.0513
+       7  TVM+I              8     -2694.4800      5633.9600         3.1988    0.0448
+       8  TIM1+I+G4          8     -2694.4858      5633.9717         3.2105    0.0446
+       9  HKY+G4             5     -2698.7091      5635.4182         4.6571    0.0216
+      10  HKY+I              5     -2698.8044      5635.6087         4.8476    0.0197
+--------------------------------------------------------------------------------
+Best model according to AICc
+---------------------------
+Model:              TPM1uf+G4
+lnL:                -2694.8806
+Frequencies:        0.2664 0.2070 0.2580 0.2685
+Subst. Rates:       1.0000 3.5358 2.3220 2.3220 3.5358 1.0000 
+Inv. sites prop:    -
+Gamma shape:        0.1409
+Score:              5630.7612
+Weight:             0.2219
+---------------------------
+Parameter importances
+---------------------------
+P.Inv:              0.3779
+Gamma:              0.4217
+Gamma-Inv:          0.2003
+Frequencies:        0.9899
+---------------------------
+Model averaged estimates
+---------------------------
+P.Inv:              0.7190
+Alpha:              0.1393
+Alpha-P.Inv:        0.9252
+P.Inv-Alpha:        0.5363
+Frequencies:        0.2666 0.2067 0.2581 0.2686 
+
+Commands:
+  > phyml  -i aligned_fasta/SSU_aligned.fasta -m 012210 -f m -v 0 -a e -c 4 -o tlr
+  > raxmlHPC-SSE3 -s aligned_fasta/SSU_aligned.fasta -m GTRGAMMAX -n EXEC_NAME -p PARSIMONY_SEED
+  > raxml-ng --msa aligned_fasta/SSU_aligned.fasta --model TPM1uf+G4
+  > paup -s aligned_fasta/SSU_aligned.fasta
+  > iqtree -s aligned_fasta/SSU_aligned.fasta -m TPM1uf+G4
+Summary:
+
+Partition 1/1:
+                         Model         Score        Weight
+----------------------------------------------------------
+       BIC             TPM1+G4     6189.4243        0.2526
+       AIC           TPM1uf+G4     5611.7612        0.2199
+      AICc           TPM1uf+G4     5630.7612        0.2219
+
+Execution results written to aligned_fasta/SSU_aligned.out
+Starting tree written to aligned_fasta/SSU_aligned.tree

@@ -1,0 +1,217 @@
+Physical cores: 6
+Logical cores:  12
+Memory:         7.48GB
+Extensions:     AVX
+
+WARNING: Partition DATA: Sequences MN576979 Samsoniella alpina strain YFCC 5818 translation elongation factor 1-alpha (TEF) gene, partial cds and MN576980 Samsoniella alpina strain YFCC 5831 translation elongation factor 1-alpha (TEF) gene, partial cds are identical
+WARNING: Partition DATA: Sequences MF140846 Samsoniella aurantia strain TBRC 7271 translation elongation factor 1 alpha (tef) gene, partial cds and MF140844 Samsoniella aurantia strain TBRC 7273 translation elongation factor 1 alpha (tef) gene, partial cds are identical
+WARNING: Partition DATA: Sequences ON676514 Samsoniella coccinellidicola strain YFCC 8772 translation elongation factor 1-alpha (TEF) gene, partial cds and ON676515 Samsoniella coccinellidicola strain YFCC 8773 translation elongation factor 1-alpha (TEF) gene, partial cds are identical
+WARNING: Partition DATA: Sequences ON676516 Samsoniella farinospora strain YFCC 8774 translation elongation factor 1-alpha (TEF) gene, partial cds and ON676517 Samsoniella farinospora strain YFCC 9051 translation elongation factor 1-alpha (TEF) gene, partial cds are identical
+WARNING: Partition DATA: Sequences ON676518 Samsoniella haniana strain YFCC 8769 translation elongation factor 1-alpha (TEF) gene, partial cds and ON676519 Samsoniella haniana strain YFCC 8770 translation elongation factor 1-alpha (TEF) gene, partial cds are identical
+WARNING: Partition DATA: Sequences ON676521 Samsoniella pseudotortricidae strain YFCC 9052 translation elongation factor 1-alpha (TEF) gene, partial cds and ON676522 Samsoniella pseudotortricidae strain YFCC 9053 translation elongation factor 1-alpha (TEF) gene, partial cds are identical
+WARNING: Partition DATA: Sequences ON676524 Samsoniella sinensis strain YFCC 8767 translation elongation factor 1-alpha (TEF) gene, partial cds and ON676525 Samsoniella sinensis strain YFCC 8768 translation elongation factor 1-alpha (TEF) gene, partial cds are identical
+WARNING: MSA has not enough sites to infer reliable results
+Creating new checkpoint file: aligned_fasta/TEF_aligned.ckp
+--------------------------------------------------------------------------------
+ModelTest-NG v0.1.7
+
+Input data:
+  MSA:        aligned_fasta/TEF_aligned.fasta
+  Tree:       Maximum parsimony
+    file:           -
+  #taxa:            85
+  #sites:           1104
+  #patterns:        570
+  Max. thread mem:  23 MB
+
+Output:
+  Log:           aligned_fasta/TEF_aligned.log
+  Starting tree: aligned_fasta/TEF_aligned.tree
+  Results:       aligned_fasta/TEF_aligned.out
+
+Selection options:
+  # dna schemes:      11
+  # dna models:       88
+  include model parameters:
+    Uniform:         true
+    p-inv (+I):      true
+    gamma (+G):      true
+    both (+I+G):     true
+    free rates (+R): false
+    fixed freqs:     true
+    estimated freqs: true
+    #categories:     4
+  gamma rates mode:   mean
+  asc bias:           none
+  epsilon (opt):      0.01
+  epsilon (par):      0.05
+  keep branches:      false
+
+Additional options:
+  verbosity:        very low
+  threads:          1/6
+  RNG seed:         12345
+  subtree repeats:  enabled
+--------------------------------------------------------------------------------
+modeltest-ng was called as follows: 
+>> modeltest-ng --input aligned_fasta/TEF_aligned.fasta --output aligned_fasta/TEF_aligned --datatype nt 
+
+
+modeltest-ng: Warning: You are using one single thread out of 6 physical cores.
+modeltest-ng:          You can set the number of threads with -p argument.
+modeltest-ng: Try 'modeltest-ng --help' or 'modeltest-ng --usage' for more information
+
+Partition 1/1
+
+ ----ID---  ----MODEL---- ---Time--- -Elapsed--- -------LnL------- -Alpha- -P-inv-
+
+Computation of likelihood scores completed. It took 0h:00:20
+
+BIC       model              K            lnL          score          delta    weight
+--------------------------------------------------------------------------------
+       1  TPM3uf+I+G4        7     -7500.4065     16219.9779         0.0000    0.3628
+       2  HKY+I+G4           6     -7503.9752     16220.1086         0.1307    0.3398
+       3  TrN+I+G4           7     -7501.8792     16222.9233         2.9454    0.0832
+       4  TIM3+I+G4          8     -7498.4557     16223.0831         3.1052    0.0768
+       5  TPM3uf+G4          6     -7506.0049     16224.1681         4.1902    0.0446
+       6  HKY+G4             5     -7509.5878     16224.3271         4.3492    0.0412
+       7  TPM1uf+I+G4        7     -7503.8118     16226.7885         6.8106    0.0120
+       8  TrN+G4             6     -7507.3302     16226.8186         6.8407    0.0119
+       9  TPM2uf+I+G4        7     -7504.0666     16227.2981         7.3202    0.0093
+      10  TIM3+G4            7     -7504.1329     16227.4309         7.4530    0.0087
+--------------------------------------------------------------------------------
+Best model according to BIC
+---------------------------
+Model:              TPM3uf+I+G4
+lnL:                -7500.4065
+Frequencies:        0.1968 0.3369 0.2330 0.2333
+Subst. Rates:       0.7243 1.9195 1.0000 0.7243 1.9195 1.0000 
+Inv. sites prop:    0.1892
+Gamma shape:        0.5685
+Score:              16219.9779
+Weight:             0.3628
+---------------------------
+Parameter importances
+---------------------------
+P.Inv:              0.0000
+Gamma:              0.1101
+Gamma-Inv:          0.8899
+Frequencies:        1.0000
+---------------------------
+Model averaged estimates
+---------------------------
+P.Inv:              0.4488
+Alpha:              0.4118
+Alpha-P.Inv:        0.5911
+P.Inv-Alpha:        0.1981
+Frequencies:        0.1984 0.3290 0.2349 0.2377 
+
+Commands:
+  > phyml  -i aligned_fasta/TEF_aligned.fasta -m 012012 -f m -v e -a e -c 4 -o tlr
+  > raxmlHPC-SSE3 -s aligned_fasta/TEF_aligned.fasta -m GTRGAMMAIX -n EXEC_NAME -p PARSIMONY_SEED
+  > raxml-ng --msa aligned_fasta/TEF_aligned.fasta --model TPM3uf+I+G4
+  > paup -s aligned_fasta/TEF_aligned.fasta
+  > iqtree -s aligned_fasta/TEF_aligned.fasta -m TPM3uf+I+G4
+
+AIC       model              K            lnL          score          delta    weight
+--------------------------------------------------------------------------------
+       1  TIM3+I+G4          8     -7498.4557     15346.9115         0.0000    0.5525
+       2  TPM3uf+I+G4        7     -7500.4065     15348.8129         1.9015    0.2135
+       3  GTR+I+G4          10     -7498.4571     15350.9143         4.0028    0.0747
+       4  TrN+I+G4           7     -7501.8792     15351.7584         4.8469    0.0490
+       5  TVM+I+G4           9     -7500.3123     15352.6246         5.7132    0.0318
+       6  TIM1+I+G4          8     -7501.4992     15352.9984         6.0869    0.0263
+       7  HKY+I+G4           6     -7503.9752     15353.9503         7.0389    0.0164
+       8  TIM2+I+G4          8     -7502.1684     15354.3369         7.4254    0.0135
+       9  TPM1uf+I+G4        7     -7503.8118     15355.6235         8.7121    0.0071
+      10  TPM2uf+I+G4        7     -7504.0666     15356.1331         9.2217    0.0055
+--------------------------------------------------------------------------------
+Best model according to AIC
+---------------------------
+Model:              TIM3+I+G4
+lnL:                -7498.4557
+Frequencies:        0.2052 0.3280 0.2417 0.2252
+Subst. Rates:       0.7182 1.6115 1.0000 0.7182 2.1775 1.0000 
+Inv. sites prop:    0.1969
+Gamma shape:        0.5936
+Score:              15346.9115
+Weight:             0.5525
+---------------------------
+Parameter importances
+---------------------------
+P.Inv:              0.0000
+Gamma:              0.0098
+Gamma-Inv:          0.9902
+Frequencies:        1.0000
+---------------------------
+Model averaged estimates
+---------------------------
+P.Inv:              0.4542
+Alpha:              0.4063
+Alpha-P.Inv:        0.5809
+P.Inv-Alpha:        0.1916
+Frequencies:        0.2030 0.3291 0.2391 0.2288 
+
+Commands:
+  > phyml  -i aligned_fasta/TEF_aligned.fasta -m 012032 -f m -v e -a e -c 4 -o tlr
+  > raxmlHPC-SSE3 -s aligned_fasta/TEF_aligned.fasta -m GTRGAMMAIX -n EXEC_NAME -p PARSIMONY_SEED
+  > raxml-ng --msa aligned_fasta/TEF_aligned.fasta --model TIM3+I+G4
+  > paup -s aligned_fasta/TEF_aligned.fasta
+  > iqtree -s aligned_fasta/TEF_aligned.fasta -m TIM3+I+G4
+
+AICc      model              K            lnL          score          delta    weight
+--------------------------------------------------------------------------------
+       1  TIM3+I+G4          8     -7498.4557     15412.9115         0.0000    0.4781
+       2  TPM3uf+I+G4        7     -7500.4065     15413.8129         0.9015    0.3046
+       3  TrN+I+G4           7     -7501.8792     15416.7584         3.8469    0.0699
+       4  HKY+I+G4           6     -7503.9752     15417.9503         5.0389    0.0385
+       5  GTR+I+G4          10     -7498.4571     15418.9143         6.0028    0.0238
+       6  TIM1+I+G4          8     -7501.4992     15418.9984         6.0869    0.0228
+       7  TVM+I+G4           9     -7500.3123     15419.6246         6.7132    0.0167
+       8  TIM2+I+G4          8     -7502.1684     15420.3369         7.4254    0.0117
+       9  TPM1uf+I+G4        7     -7503.8118     15420.6235         7.7121    0.0101
+      10  TPM2uf+I+G4        7     -7504.0666     15421.1331         8.2217    0.0078
+--------------------------------------------------------------------------------
+Best model according to AICc
+---------------------------
+Model:              TIM3+I+G4
+lnL:                -7498.4557
+Frequencies:        0.2052 0.3280 0.2417 0.2252
+Subst. Rates:       0.7182 1.6115 1.0000 0.7182 2.1775 1.0000 
+Inv. sites prop:    0.1969
+Gamma shape:        0.5936
+Score:              15412.9115
+Weight:             0.4781
+---------------------------
+Parameter importances
+---------------------------
+P.Inv:              0.0000
+Gamma:              0.0161
+Gamma-Inv:          0.9839
+Frequencies:        1.0000
+---------------------------
+Model averaged estimates
+---------------------------
+P.Inv:              0.4518
+Alpha:              0.4064
+Alpha-P.Inv:        0.5816
+P.Inv-Alpha:        0.1923
+Frequencies:        0.2019 0.3295 0.2383 0.2302 
+
+Commands:
+  > phyml  -i aligned_fasta/TEF_aligned.fasta -m 012032 -f m -v e -a e -c 4 -o tlr
+  > raxmlHPC-SSE3 -s aligned_fasta/TEF_aligned.fasta -m GTRGAMMAIX -n EXEC_NAME -p PARSIMONY_SEED
+  > raxml-ng --msa aligned_fasta/TEF_aligned.fasta --model TIM3+I+G4
+  > paup -s aligned_fasta/TEF_aligned.fasta
+  > iqtree -s aligned_fasta/TEF_aligned.fasta -m TIM3+I+G4
+Summary:
+
+Partition 1/1:
+                         Model         Score        Weight
+----------------------------------------------------------
+       BIC         TPM3uf+I+G4    16219.9779        0.3628
+       AIC           TIM3+I+G4    15346.9115        0.5525
+      AICc           TIM3+I+G4    15412.9115        0.4781
+
+Execution results written to aligned_fasta/TEF_aligned.out
+Starting tree written to aligned_fasta/TEF_aligned.tree
