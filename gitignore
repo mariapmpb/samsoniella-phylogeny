@@ -1,0 +1,45 @@
+# 
+*:Zone.Identifier
+Thumbs.db
+.DS_Store
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- ModelTest-NG intermediate/checkpoint files (per gene) ---
+*.ckp
+*.ckp~
+*_aligned.out
+*_aligned.tree
+*_aligned.log
+
+# --- RAxML-NG intermediate files ---
+*.raxml.log
+*.raxml.rba
+*.raxml.startTree
+*.raxml.mlTrees
+*.raxml.mlTrees.TMP
+*.raxml.bootstraps
+*.raxml.bootstraps.TMP
+*.raxml.reduced.phy
+*.raxml.reduced.partition
+*.TMP
+
+# --- MrBayes intermediate/checkpoint files ---
+*.mcmc
+*.parts
+*.run1.p
+*.run1.t
+*.run2.p
+*.run2.t
+*.trprobs
+*.tstat
+*.vstat
+
+# NOTE:
+# *.ckp and *.ckp~ above also cover MrBayes checkpoints (same extension as ModelTest-NG).
+# *.bestTree, *.bestModel, *.supportFBP, *.supportTBE, *.con.tre, *_clean.supportFBP
+# and the final concatenated .fasta/.nex are intentionally NOT ignored — they are
+# the actual results and should stay version-controlled.
